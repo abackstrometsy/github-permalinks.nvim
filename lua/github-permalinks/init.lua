@@ -1,4 +1,5 @@
 local M = {}
+local _initialized = false
 
 -- Default configuration
 local default_config = {
@@ -150,6 +151,11 @@ end
 
 -- Setup function
 function M.setup(opts)
+  if _initialized then
+    return
+  end
+  _initialized = true
+
   local config = vim.tbl_deep_extend("force", default_config, opts or {})
 
   -- Register which-key group
