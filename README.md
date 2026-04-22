@@ -18,7 +18,7 @@ Copy GitHub permalink URLs for the current file and line to the clipboard.
 ```lua
 -- lazy.nvim
 {
-    "abackstrometsy/github-permalink.nvim",
+    "abackstrometsy/github-permalinks.nvim",
     opts = {}
 }
 ```
@@ -29,7 +29,7 @@ All keymaps can be overridden in `opts`. Set a keymap to `false` to disable it.
 
 ```lua
 {
-  "abackstrometsy/github-permalink.nvim",
+  "abackstrometsy/github-permalinks.nvim",
   opts = {
     keymaps = {
       main_with_line   = "<leader>bgm",
