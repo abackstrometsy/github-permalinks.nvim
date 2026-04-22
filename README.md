@@ -4,14 +4,19 @@ Copy GitHub permalink URLs for the current file and line to the clipboard.
 
 ## Keymaps
 
-| Keymap | Description |
-|--------|-------------|
-| `<leader>bgm` | Copy link at `main` with line number |
-| `<leader>bgM` | Copy link at `main` without line number |
-| `<leader>bgy` | Copy link at current commit with line number |
-| `<leader>bgY` | Copy link at current commit without line number |
-| `<leader>bgb` | Copy link at current branch with line number |
-| `<leader>bgB` | Copy link at current branch without line number |
+| Keymap | Mode | Description |
+|--------|------|-------------|
+| `<leader>bgm` | normal | Copy link at `main` with line number |
+| `<leader>bgm` | visual | Copy link at `main` with line range |
+| `<leader>bgM` | normal | Copy link at `main` without line number |
+| `<leader>bgy` | normal | Copy link at current commit with line number |
+| `<leader>bgy` | visual | Copy link at current commit with line range |
+| `<leader>bgY` | normal | Copy link at current commit without line number |
+| `<leader>bgb` | normal | Copy link at current branch with line number |
+| `<leader>bgb` | visual | Copy link at current branch with line range |
+| `<leader>bgB` | normal | Copy link at current branch without line number |
+
+In visual mode, select lines with `v`, `V`, or `<C-v>` and press the keymap. The link will include the selected line range, e.g. `#L10-L20`.
 
 ## Installation
 
@@ -46,3 +51,5 @@ All keymaps can be overridden in `opts`. Set a keymap to `false` to disable it.
 ## Commands
 
 `:GithubLink [main|commit|branch] [noline]`
+
+Supports visual ranges: `:'<,'>GithubLink [main|commit|branch]`

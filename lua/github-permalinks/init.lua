@@ -194,7 +194,7 @@ function M.setup(opts)
       M.copy_github_link("main", true)
     end, { desc = "Copy GitHub main link with line" })
     vim.keymap.set("v", config.keymaps.main_with_line, function()
-      M.copy_github_link("main", true, vim.fn.line("'<"), vim.fn.line("'>"))
+      M.copy_github_link("main", true, math.min(vim.fn.line("v"), vim.fn.line(".")), math.max(vim.fn.line("v"), vim.fn.line(".")))
     end, { desc = "Copy GitHub main link with line range" })
   end
 
@@ -209,7 +209,7 @@ function M.setup(opts)
       M.copy_github_link("commit", true)
     end, { desc = "Copy GitHub commit link with line" })
     vim.keymap.set("v", config.keymaps.commit_with_line, function()
-      M.copy_github_link("commit", true, vim.fn.line("'<"), vim.fn.line("'>"))
+      M.copy_github_link("commit", true, math.min(vim.fn.line("v"), vim.fn.line(".")), math.max(vim.fn.line("v"), vim.fn.line(".")))
     end, { desc = "Copy GitHub commit link with line range" })
   end
 
@@ -224,7 +224,7 @@ function M.setup(opts)
       M.copy_github_link("branch", true)
     end, { desc = "Copy GitHub branch link with line" })
     vim.keymap.set("v", config.keymaps.branch_with_line, function()
-      M.copy_github_link("branch", true, vim.fn.line("'<"), vim.fn.line("'>"))
+      M.copy_github_link("branch", true, math.min(vim.fn.line("v"), vim.fn.line(".")), math.max(vim.fn.line("v"), vim.fn.line(".")))
     end, { desc = "Copy GitHub branch link with line range" })
   end
 

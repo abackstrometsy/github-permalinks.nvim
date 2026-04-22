@@ -13,11 +13,12 @@ A Neovim plugin that copies GitHub permalink URLs to the clipboard.
 
 - `ref_type`: `"main"`, `"commit"`, or `"branch"`
 - `include_line`: boolean
-- `start_line`, `end_line`: optional; when both provided and different, produces a `#L<start>-L<end>` range
+- `start_line`: optional; defaults to current cursor line
+- `end_line`: optional; when provided and different from `start_line`, produces a `#L<start>-L<end>` range
 
 ## Keymaps
 
-Registered in both `"n"` (normal) and `"x"` (visual) modes for the `_with_line` variants. Visual mode reads `'<`/`'>` marks to build a line range. `_no_line` variants are normal mode only.
+Registered in both `"n"` (normal) and `"v"` (visual) modes for the `_with_line` variants. Visual mode uses `line("v")` (anchor) and `line(".")` (cursor) for the live selection — not `'<`/`'>`, which are only updated after leaving visual mode. `_no_line` variants are normal mode only.
 
 ## User command
 
