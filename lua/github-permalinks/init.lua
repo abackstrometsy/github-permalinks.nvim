@@ -84,7 +84,9 @@ end
 -- Copy GitHub link to clipboard
 -- ref_type: "main", "commit", or "branch"
 -- include_line: boolean
-function M.copy_github_link(ref_type, include_line)
+-- line_start: optional line number (defaults to current line)
+-- line_end: optional end line for range (produces #L1-L2 format)
+function M.copy_github_link(ref_type, include_line, line_start, line_end)
   local file_path = vim.fn.expand("%:p")
 
   if file_path == "" then
@@ -130,8 +132,13 @@ function M.copy_github_link(ref_type, include_line)
 
   local link
   if include_line then
-    local line_number = vim.fn.line(".")
-    link = string.format("%s/blob/%s/%s#L%d", github_url, ref, relative_path, line_number)
+    local start_line = line_start or vim.fn.line(".")
+    local end_line = line_end
+    if end_line and end_line ~= start_line then
+      link = string.format("%s/blob/%s/%s#L%d-L%d", github_url, ref, relative_path, start_line, end_line)
+    else
+      link = string.format("%s/blob/%s/%s#L%d", github_url, ref, relative_path, start_line)
+    end
   else
     link = string.format("%s/blob/%s/%s", github_url, ref, relative_path)
   end
@@ -168,19 +175,27 @@ function M.setup(opts)
 
   -- Create user command
   -- Usage: :GithubLink [main|commit|branch] [noline]
+  -- Supports ranges: :'<,'>GithubLink
   vim.api.nvim_create_user_command("GithubLink", function(cmd_opts)
     local args = vim.split(cmd_opts.args, "%s+")
     local ref_type = args[1] or "commit"
     local include_line = not vim.tbl_contains(args, "noline")
 
-    M.copy_github_link(ref_type, include_line)
-  end, { nargs = "*", desc = "Copy GitHub link" })
+    if cmd_opts.range > 0 then
+      M.copy_github_link(ref_type, include_line, cmd_opts.line1, cmd_opts.line2)
+    else
+      M.copy_github_link(ref_type, include_line)
+    end
+  end, { nargs = "*", range = true, desc = "Copy GitHub link" })
 
   -- Setup keymaps
   if config.keymaps.main_with_line then
     vim.keymap.set("n", config.keymaps.main_with_line, function()
       M.copy_github_link("main", true)
     end, { desc = "Copy GitHub main link with line" })
+    vim.keymap.set("v", config.keymaps.main_with_line, function()
+      M.copy_github_link("main", true, vim.fn.line("'<"), vim.fn.line("'>"))
+    end, { desc = "Copy GitHub main link with line range" })
   end
 
   if config.keymaps.main_no_line then
@@ -193,6 +208,9 @@ function M.setup(opts)
     vim.keymap.set("n", config.keymaps.commit_with_line, function()
       M.copy_github_link("commit", true)
     end, { desc = "Copy GitHub commit link with line" })
+    vim.keymap.set("v", config.keymaps.commit_with_line, function()
+      M.copy_github_link("commit", true, vim.fn.line("'<"), vim.fn.line("'>"))
+    end, { desc = "Copy GitHub commit link with line range" })
   end
 
   if config.keymaps.commit_no_line then
@@ -205,6 +223,9 @@ function M.setup(opts)
     vim.keymap.set("n", config.keymaps.branch_with_line, function()
       M.copy_github_link("branch", true)
     end, { desc = "Copy GitHub branch link with line" })
+    vim.keymap.set("v", config.keymaps.branch_with_line, function()
+      M.copy_github_link("branch", true, vim.fn.line("'<"), vim.fn.line("'>"))
+    end, { desc = "Copy GitHub branch link with line range" })
   end
 
   if config.keymaps.branch_no_line then
